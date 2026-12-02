@@ -9,7 +9,7 @@
   "author": "ZeroCho",
   "license": "MIT",
   "dependencies": {
-    "mysql2": "^1.6.5",
+    "mysql2": "^3.26.0",
     "puppeteer": "^1.13.0",
     "sequelize": "^5.15.1"
   }

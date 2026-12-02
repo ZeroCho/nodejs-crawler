@@ -1,3 +1,4 @@
+const { setTimeout: delay } = require('node:timers/promises');
 const puppeteer = require('puppeteer');
 const dotenv = require('dotenv');
 
@@ -67,7 +68,7 @@ const crawler = async () => {
           }
         }
       }
-      await page.waitFor(1000);
+      await delay(1000);
       await page.evaluate(() => {
         const article = document.querySelector('article:first-child');
         const heartBtn = article.querySelector('.coreSpriteHeartOpen span');
@@ -76,7 +77,7 @@ const crawler = async () => {
         }
       });
       prevPostId = newPost.postId;
-      await page.waitFor(1000);
+      await delay(1000);
       await page.evaluate(() => {
         window.scrollBy(0, 800);
       });

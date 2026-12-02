@@ -1,4 +1,5 @@
-const parse = require('csv-parse/lib/sync');
+const { setTimeout: delay } = require('node:timers/promises');
+const { parse } = require('csv-parse/sync');
 const stringify = require('csv-stringify/lib/sync');
 const fs = require('fs');
 const puppeteer = require('puppeteer');
@@ -21,7 +22,7 @@ const crawler = async () => {
       console.log(r[0], '평점', text.trim());
       result[i][2] = text.trim();
     }
-    await page.waitFor(3000);
+    await delay(3000);
     await page.close();
   }));
   await browser.close();

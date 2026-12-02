@@ -1,3 +1,4 @@
+const { setTimeout: delay } = require('node:timers/promises');
 const puppeteer = require('puppeteer');
 const dotenv = require('dotenv');
 const fs = require('fs');
@@ -46,7 +47,7 @@ const crawler = async () => {
         document.querySelector('input[aria-label="비밀번호 입력"]').value = password;
       }, process.env.PASSWORD);
       // await page.type('input[aria-label="비밀번호 입력"]', process.env.PASSWORD);
-      await page.waitFor(3000);
+      await delay(3000);
       await page.waitForSelector('#passwordNext');
       await page.click('#passwordNext');
       console.log('로그인 시도');

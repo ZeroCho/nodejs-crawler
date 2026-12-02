@@ -9,6 +9,6 @@
   "author": "ZeroCho",
   "license": "MIT",
   "dependencies": {
-    "xlsx": "^0.14.1"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }

@@ -1,3 +1,4 @@
+const { setTimeout: delay } = require('node:timers/promises');
 const xlsx = require('xlsx');
 const puppeteer = require('puppeteer');
 const fs = require('fs');
@@ -57,7 +58,7 @@ const crawler = async () => {
         });
         fs.writeFileSync(`poster/${r.제목}.jpg`, imgResult.data);
       }
-      await page.waitFor(1000);
+      await delay(1000);
     }
     await page.close();
     await browser.close();

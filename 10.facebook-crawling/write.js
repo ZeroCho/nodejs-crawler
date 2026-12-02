@@ -1,3 +1,4 @@
+const { setTimeout: delay } = require('node:timers/promises');
 const puppeteer = require('puppeteer');
 const dotenv = require('dotenv');
 
@@ -16,7 +17,7 @@ const crawler = async () => {
     await page.goto('https://facebook.com');
     await page.type('#email', process.env.EMAIL);
     await page.type('#pass', process.env.PASSWORD);
-    await page.waitFor(1000);
+    await delay(1000);
     await page.click('#loginbutton');
     await page.waitForResponse((response) => {
       return response.url().includes('login_attempt');
@@ -30,9 +31,9 @@ const crawler = async () => {
     console.log('clicked');
     await page.keyboard.type('인간지능 제로초봇 동작중... 페이스북은 제로초봇에게 점령당했습니다.');
     await page.waitForSelector('._6c0o button');
-    await page.waitFor(5000);
+    await delay(5000);
     await page.click('._6c0o button');
-    await page.waitFor(15000);
+    await delay(15000);
     await page.close();
     await browser.close();
   } catch (e) {

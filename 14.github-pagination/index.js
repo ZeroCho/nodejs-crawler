@@ -1,3 +1,4 @@
+const { setTimeout: delay } = require('node:timers/promises');
 const puppeteer = require('puppeteer');
 
 const crawler = async () => {
@@ -39,7 +40,7 @@ const crawler = async () => {
       await page.waitForResponse((response) => {
         return response.url().startsWith(`https://github.com/search/count?p=${pageNum}`) && response.status() === 200;
       });
-      await page.waitFor(2000);
+      await delay(2000);
     }
     console.log(result.length);
     console.log(result[0]);

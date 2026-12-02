@@ -1,3 +1,4 @@
+const { setTimeout: delay } = require('node:timers/promises');
 const xlsx = require('xlsx');
 const puppeteer = require('puppeteer');
 const add_to_sheet = require('./add_to_sheet');
@@ -22,7 +23,7 @@ const crawler = async () => {
         console.log(r.제목, '평점', text.trim(), newCell);
         add_to_sheet(ws, newCell, 'n', text.trim());
       }
-      await page.waitFor(1000);
+      await delay(1000);
     }
     await page.close();
     await browser.close();

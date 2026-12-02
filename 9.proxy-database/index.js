@@ -1,3 +1,4 @@
+const { setTimeout: delay } = require('node:timers/promises');
 const puppeteer = require('puppeteer');
 
 const db = require('./models');
@@ -52,9 +53,9 @@ const crawler = async () => {
       headless: false,
       args: ['--window-size=1920,1080', '--disable-notifications', `--proxy-server=${fastestProxies[2].ip}`],
     });
-    // const context = await browser.createIncognitoBrowserContext();
-    // const context2 = await browser.createIncognitoBrowserContext();
-    // const context3 = await browser.createIncognitoBrowserContext();
+    // const context = await browser.createBrowserContext();
+    // const context2 = await browser.createBrowserContext();
+    // const context3 = await browser.createBrowserContext();
     // console.log(await browser.browserContexts());
     const page1 = await browser.newPage();
     const page2 = await browser2.newPage();
@@ -64,7 +65,7 @@ const crawler = async () => {
     await page3.goto('https://search.naver.com/search.naver?sm=top_hty&fbm=1&ie=utf8&query=%EB%82%B4+%EC%95%84%EC%9D%B4%ED%94%BC');
     // page = await browser.newPage();
     // await page.goto('https://search.naver.com/search.naver?sm=top_hty&fbm=1&ie=utf8&query=%EB%82%B4+%EC%95%84%EC%9D%B4%ED%94%BC');
-    // await page.waitFor(10000);
+    // await delay(10000);
     // await page.close();
     // await browser.close();
     await db.sequelize.close();

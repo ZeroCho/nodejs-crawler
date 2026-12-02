@@ -1,3 +1,4 @@
+const { setTimeout: delay } = require('node:timers/promises');
 const puppeteer = require('puppeteer');
 const dotenv = require('dotenv');
 
@@ -49,7 +50,7 @@ const crawler = async () => {
         window.scrollBy(0, 10);
       });
       await page.waitForSelector('.js-stream-item')
-      await page.waitFor(2000);
+      await delay(2000);
     }
 
     // await browser.close();

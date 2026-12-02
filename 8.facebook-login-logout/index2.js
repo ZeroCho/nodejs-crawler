@@ -1,3 +1,4 @@
+const { setTimeout: delay } = require('node:timers/promises');
 const puppeteer = require('puppeteer');
 const dotenv = require('dotenv');
 dotenv.config();
@@ -74,32 +75,32 @@ const crawler = async () => {
         }
       })();
     });
-    // await page.waitFor(3000);
+    // await delay(3000);
     // await page.mouse.move(100, 100);
     // await page.mouse.down();
-    // await page.waitFor(1000);
+    // await delay(1000);
     // await page.mouse.move(1000, 1000);
-    // await page.waitFor(2000);
+    // await delay(2000);
     // await page.mouse.up();
     await page.click('#email');
     await page.keyboard.press('KeyZ');
-    await page.waitFor(1000);
+    await delay(1000);
     await page.keyboard.press('KeyE');
-    await page.waitFor(1000);
+    await delay(1000);
     await page.keyboard.press('KeyR');
-    await page.waitFor(1000);
+    await delay(1000);
     await page.keyboard.down('ShiftLeft');
     await page.keyboard.press('KeyO');
-    await page.waitFor(1000);
+    await delay(1000);
     await page.keyboard.press('KeyC');
-    await page.waitFor(1000);
+    await delay(1000);
     await page.keyboard.up('ShiftLeft');
     // await page.close();
     // await browser.close();
     await page.keyboard.press('KeyH');
-    await page.waitFor(1000);
+    await delay(1000);
     await page.keyboard.press('KeyO');
-    await page.waitFor(1000);
+    await delay(1000);
   } catch (e) {
     console.error(e);
   }

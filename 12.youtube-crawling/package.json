@@ -11,8 +11,13 @@
   "dependencies": {
     "dotenv": "^6.2.0",
     "mysql2": "^3.26.0",
-    "puppeteer": "^1.13.0",
-    "sequelize": "^5.15.1",
+    "puppeteer": "^26.0.0",
+    "sequelize": "^6.37.8",
     "ytdl-core": "^0.29.1"
+  },
+  "overrides": {
+    "sequelize": {
+      "uuid": "^11.1.1"
+    }
   }
 }

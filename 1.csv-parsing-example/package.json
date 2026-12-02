@@ -9,7 +9,7 @@
   "author": "ZeroCho",
   "license": "MIT",
   "dependencies": {
-    "csv-parse": "^4.4.6",
-    "puppeteer": "^1.13.0"
+    "csv-parse": "^7.0.3",
+    "puppeteer": "^26.0.0"
   }
 }

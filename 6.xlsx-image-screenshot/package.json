@@ -10,7 +10,7 @@
   "license": "MIT",
   "dependencies": {
     "axios": "^1.21.1",
-    "puppeteer": "^1.13.0",
-    "xlsx": "^0.14.1"
+    "puppeteer": "^26.0.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }

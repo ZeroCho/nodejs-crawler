@@ -1,3 +1,4 @@
+const { setTimeout: delay } = require('node:timers/promises');
 const puppeteer = require('puppeteer');
 const dotenv = require('dotenv');
 
@@ -16,7 +17,7 @@ const crawler = async () => {
     await page.goto('https://facebook.com');
     await page.type('#email', process.env.EMAIL);
     await page.type('#pass', process.env.PASSWORD);
-    await page.waitFor(1000);
+    await delay(1000);
     await page.click('#loginbutton');
     await page.waitForResponse((response) => {
       return response.url().includes('login_attempt');
@@ -45,7 +46,7 @@ const crawler = async () => {
       if (!exist && newPost.name) {
         result.push(newPost);
       }
-      await page.waitFor(1000);
+      await delay(1000);
 
 
       const likeBtn = await page.$('[id^=hyperfeed_story_id]:first-child ._666k a');
@@ -58,13 +59,13 @@ const crawler = async () => {
           like.click();
         }
       }, likeBtn);
-      await page.waitFor(1000);
+      await delay(1000);
       await page.evaluate(() => {
         const firstFeed = document.querySelector('[id^=hyperfeed_story_id]:first-child');
         firstFeed.parentNode.removeChild(firstFeed);
         window.scrollBy(0, 200);
       });
-      await page.waitFor(1000);
+      await delay(1000);
     }
     await Promise.all(result.map((r) => {
       return db.Facebook.create({

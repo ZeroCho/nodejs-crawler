@@ -9,6 +9,6 @@
   "author": "ZeroCho",
   "license": "ISC",
   "dependencies": {
-    "puppeteer": "^1.13.0"
+    "puppeteer": "^26.0.0"
   }
 }

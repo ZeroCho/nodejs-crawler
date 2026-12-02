@@ -9,8 +9,8 @@
   "author": "ZeroCho",
   "license": "MIT",
   "dependencies": {
-    "csv-parse": "^4.4.6",
+    "csv-parse": "^7.0.3",
     "csv-stringify": "^5.3.0",
-    "puppeteer": "^1.13.0"
+    "puppeteer": "^26.0.0"
   }
 }

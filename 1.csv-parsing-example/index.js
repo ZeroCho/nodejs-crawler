@@ -1,4 +1,4 @@
-const parse = require('csv-parse/lib/sync');
+const { parse } = require('csv-parse/sync');
 const fs = require('fs');
 
 const csv = fs.readFileSync('csv/data.csv');

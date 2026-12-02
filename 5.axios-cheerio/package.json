@@ -11,6 +11,6 @@
   "dependencies": {
     "axios": "^1.21.1",
     "cheerio": "^1.0.0-rc.2",
-    "xlsx": "^0.14.1"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }

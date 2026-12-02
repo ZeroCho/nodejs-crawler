@@ -1,3 +1,4 @@
+const { setTimeout: delay } = require('node:timers/promises');
 const puppeteer = require('puppeteer');
 const dotenv = require('dotenv');
 dotenv.config();
@@ -84,24 +85,24 @@ const crawler = async () => {
     await page.type('#email', process.env.EMAIL);
     await page.type('#pass', process.env.PASSWORD);
     await page.hover('#loginbutton');
-    await page.waitFor(1000);
+    await delay(1000);
     await page.mouse.move(1000, 40);
-    await page.waitFor(1000);
+    await delay(1000);
     await page.mouse.click(1000, 40);
     // await page.click('#loginbutton');
     await page.waitForResponse((response) => {
       return response.url().includes('login_attempt');
     });
-    await page.waitFor(3000);
+    await delay(3000);
     await page.keyboard.press('Escape');
     await page.click('#userNavigationLabel');
     await page.waitForSelector('li.navSubmenu:last-child');
-    await page.waitFor(3000);
+    await delay(3000);
     // await page.click('li.navSubmenu:last-child');
     await page.evaluate(() => {
       document.querySelector('li.navSubmenu:last-child').click();
     });
-    await page.waitFor(3000);
+    await delay(3000);
     await page.close();
     await browser.close();
   } catch (e) {
